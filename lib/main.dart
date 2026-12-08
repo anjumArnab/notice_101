@@ -1,43 +1,20 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:notice_101/app/app.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Notice 101',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+  runApp(
+    ProviderScope(
+      child: EasyLocalization(
+        supportedLocales: const <Locale>[Locale('en'), Locale('bn')],
+        path: 'assets/translations',
+        fallbackLocale: const Locale('en'),
+        child: const NoticeApp(),
       ),
-      home: const Notice101(title: 'Notice 101'),
-    );
-  }
-}
-
-class Notice101 extends StatefulWidget {
-  const Notice101({super.key, required this.title});
-  final String title;
-
-  @override
-  State<Notice101> createState() => _Notice101State();
-}
-
-class _Notice101State extends State<Notice101> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Text('Notice 101'),
-      ),
-    );
-  }
+    ),
+  );
 }
