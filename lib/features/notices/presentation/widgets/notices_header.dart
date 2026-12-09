@@ -51,16 +51,15 @@ class NoticesHeader extends StatelessWidget {
       ],
     );
 
-    final markAll = TextButton.icon(
+    final markAll = TextButton(
       onPressed: unreadCount == 0 || markingAll ? null : onMarkAllRead,
-      icon: const Icon(Icons.done_all_rounded, size: 18),
-      label: Text(context.tr('markAllRead'), overflow: TextOverflow.ellipsis),
       style: TextButton.styleFrom(
         padding: EdgeInsets.symmetric(horizontal: spacing.sm),
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         textStyle: theme.textTheme.labelMedium,
       ),
+      child: Text(context.tr('markAllRead'), overflow: TextOverflow.ellipsis),
     );
 
     return Column(

@@ -135,19 +135,8 @@ class NoticeCard extends StatelessWidget {
                             SizedBox(height: spacing.sm),
                             Align(
                               alignment: Alignment.centerRight,
-                              child: TextButton.icon(
+                              child: TextButton(
                                 onPressed: onToggleRead,
-                                icon: Icon(
-                                  isUnread
-                                      ? Icons.check_circle_outline
-                                      : Icons.mark_email_unread_outlined,
-                                  size: 17,
-                                ),
-                                label: Text(
-                                  context.tr(
-                                    isUnread ? 'markRead' : 'markUnread',
-                                  ),
-                                ),
                                 style: TextButton.styleFrom(
                                   foregroundColor: isUnread
                                       ? palette.unreadAccent
@@ -159,6 +148,11 @@ class NoticeCard extends StatelessWidget {
                                   minimumSize: Size.zero,
                                   tapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text(
+                                  context.tr(
+                                    isUnread ? 'markRead' : 'markUnread',
+                                  ),
                                 ),
                               ),
                             ),
