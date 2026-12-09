@@ -4,8 +4,8 @@ import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/usecases/get_notices.dart';
 import 'package:notice_101/features/notices/domain/usecases/mark_all_read.dart';
 import 'package:notice_101/features/notices/domain/usecases/mark_notice_read.dart';
+import 'package:notice_101/features/notices/domain/usecases/mark_notice_unread.dart';
 import 'package:notice_101/features/notices/domain/value_objects/notice_filter.dart';
-
 import '../../../support/fake_notice_repository.dart';
 
 void main() {
@@ -62,7 +62,7 @@ void main() {
 
       await MarkNoticeAsRead(repository)('n_002');
 
-      expect(repository.markedIds, <String>['n_002']);
+      expect(repository.markedReadIds, <String>['n_002']);
       expect(repository.notices.first.isRead, isFalse);
       expect(repository.notices.last.isRead, isTrue);
     });
@@ -77,6 +77,38 @@ void main() {
       );
       expect(repository.notices.single.isRead, isFalse);
     });
+  });
+
+  group('MarkNoticeAsUnread', () {
+    test('reverts a read notice to unread', () async {
+      final repository = FakeNoticeRepository(
+        notices: <Notice>[
+          buildNotice(id: 'n_001', isRead: true),
+          buildNotice(id: 'n_002', isRead: true),
+        ],
+      );
+
+      await MarkNoticeAsUnread(repository)('n_002');
+
+      expect(repository.markedUnreadIds, <String>['n_002']);
+      expect(repository.notices.first.isRead, isTrue);
+      expect(repository.notices.last.isUnread, isTrue);
+    });
+
+    test(
+      'propagates a typed failure without changing the repository',
+      () async {
+        final repository = FakeNoticeRepository(
+          notices: <Notice>[buildNotice(isRead: true)],
+        )..failWith = const StorageFailure();
+
+        await expectLater(
+          MarkNoticeAsUnread(repository)('n_001'),
+          throwsA(isA<StorageFailure>()),
+        );
+        expect(repository.notices.single.isRead, isTrue);
+      },
+    );
   });
 
   group('MarkAllAsRead', () {

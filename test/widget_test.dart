@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:notice_101/app/app.dart';
+import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/fake_notice_repository.dart';
+import 'support/pump_notice_app.dart';
 
 void main() {
   setUpAll(() async {
@@ -15,35 +15,35 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
-    // easy_localization caches translation assets on rootBundle. Without
-    // clearing that cache, later tests reuse a future created in a previous
-    // test zone and never finish loading.
-    rootBundle.clear();
   });
 
-  Widget buildApp() {
-    return ProviderScope(
-      child: EasyLocalization(
-        supportedLocales: const <Locale>[Locale('en'), Locale('bn')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        child: const NoticeApp(),
-      ),
-    );
-  }
-
   testWidgets('boots on the notices route in English', (tester) async {
-    await tester.pumpWidget(buildApp());
+    final repository = FakeNoticeRepository(
+      notices: <Notice>[
+        buildNotice(id: 'n_001', titleEn: 'Class rescheduled'),
+        buildNotice(id: 'n_002', titleEn: 'Exam reminder', isRead: true),
+      ],
+    );
+
+    await pumpNoticeApp(tester, repository: repository);
     await tester.pumpAndSettle();
 
     expect(find.text('Notices'), findsOneWidget);
-    expect(find.text('Your notices will appear here.'), findsOneWidget);
+    expect(find.text('Class rescheduled'), findsOneWidget);
+    expect(find.text('Exam reminder'), findsOneWidget);
   });
 
   testWidgets('switches to Bangla from the language menu', (tester) async {
-    await tester.pumpWidget(buildApp());
+    final repository = FakeNoticeRepository(
+      notices: <Notice>[
+        buildNotice(
+          titleEn: 'Class rescheduled',
+          titleBn: 'ক্লাসের সময় পরিবর্তন',
+        ),
+      ],
+    );
+
+    await pumpNoticeApp(tester, repository: repository);
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.translate));
@@ -52,11 +52,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('নোটিশ'), findsOneWidget);
-    expect(find.text('আপনার নোটিশগুলো এখানে দেখা যাবে।'), findsOneWidget);
+    expect(find.text('ক্লাসের সময় পরিবর্তন'), findsOneWidget);
   });
 
   testWidgets('toggles the theme from the app bar', (tester) async {
-    await tester.pumpWidget(buildApp());
+    final repository = FakeNoticeRepository(notices: <Notice>[buildNotice()]);
+
+    await pumpNoticeApp(tester, repository: repository);
     await tester.pumpAndSettle();
 
     final before = Theme.of(tester.element(find.text('Notices'))).brightness;
