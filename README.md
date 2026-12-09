@@ -7,11 +7,11 @@ Product Engineer assessment.
 
 | State | Screenshot |
 | --- | --- |
-| All notices | [`screenshots/00.png`](screenshots/00.png) |
-| Unread filter with count | [`screenshots/01.png`](screenshots/01.png) |
-| Notice opened in place | [`screenshots/03.png`](screenshots/03.png) |
-| Loading skeleton | [`screenshots/04.png`](screenshots/04.png) |
-| Unread empty state | [`screenshots/05.png`](screenshots/05.png) |
+| All notices | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png" width="260" alt="All notices"></a> |
+| Unread filter with count | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png" width="260" alt="Unread filter with count"></a> |
+| Notice opened in place | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png" width="260" alt="Notice opened in place"></a> |
+| Loading skeleton | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png" width="260" alt="Loading skeleton"></a> |
+| Unread empty state | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png" width="260" alt="Unread empty state"></a> |
 
 The error state and save-failure rollback are reproducible with the debug
 switches below; add those captures to the same folder if needed.
