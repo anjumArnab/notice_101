@@ -78,8 +78,8 @@ class NoticesController extends _$NoticesController {
 
   Future<void> markAsRead(String noticeId) => setRead(noticeId, isRead: true);
 
-  Future<void> markAsUnread(String noticeId) => setRead(noticeId, isRead: false);
-
+  Future<void> markAsUnread(String noticeId) =>
+      setRead(noticeId, isRead: false);
 
   Future<void> markAllAsRead() async {
     final current = state.value;
@@ -91,8 +91,10 @@ class NoticesController extends _$NoticesController {
 
     final previous = state;
     _markingAll = true;
-    state = AsyncData<List<Notice>>(current
-          .map((notice) => notice.copyWith(isRead: true)) .toList(growable: false),
+    state = AsyncData<List<Notice>>(
+      current
+          .map((notice) => notice.copyWith(isRead: true))
+          .toList(growable: false),
     );
 
     try {

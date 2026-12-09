@@ -23,7 +23,8 @@ class MockNoticeServer {
             throw const FormatException('Each notice must be a JSON object');
           }
           return NoticeModel.fromJson(item);
-        }).toList(growable: false);
+        })
+        .toList(growable: false);
 
     return MockNoticeServer(notices: notices);
   }

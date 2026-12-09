@@ -31,8 +31,11 @@ class NoticeRepositoryImpl implements NoticeRepository {
           final notice = model.toEntity();
           final locallyRead = _readFlags[notice.id];
           return locallyRead == null
-              ? notice : notice.copyWith(isRead: locallyRead);
-        }) .where(filter.matches).toList();
+              ? notice
+              : notice.copyWith(isRead: locallyRead);
+        })
+        .where(filter.matches)
+        .toList();
 
     notices.sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 

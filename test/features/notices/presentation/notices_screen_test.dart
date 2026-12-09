@@ -250,6 +250,31 @@ void main() {
     expect(repository.requestedFilters.length, greaterThanOrEqualTo(2));
   });
 
+  testWidgets('shows the skeleton while pull-to-refresh is loading', (
+    tester,
+  ) async {
+    final repository = _RefreshDeferredNoticeRepository(
+      notices: <Notice>[buildNotice(titleEn: 'Class rescheduled')],
+    );
+
+    await pumpNoticeApp(tester, repository: repository);
+    await tester.pumpAndSettle();
+    expect(find.text('Class rescheduled'), findsOneWidget);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 400));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.byType(NoticeListSkeleton), findsOneWidget);
+    expect(find.byType(NoticeCard), findsNothing);
+
+    repository.completeRefresh();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NoticeListSkeleton), findsNothing);
+    expect(find.byType(NoticeCard), findsOneWidget);
+  });
+
   testWidgets('lays out without overflow on a narrow phone', (tester) async {
     tester.view
       ..physicalSize = const Size(360, 800)
@@ -281,6 +306,38 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+}
+
+/// Serves the first load immediately, then waits on a completer so a test can
+/// observe the pull-to-refresh loading UI.
+class _RefreshDeferredNoticeRepository implements NoticeRepository {
+  _RefreshDeferredNoticeRepository({required this.notices});
+
+  final List<Notice> notices;
+  final Completer<List<Notice>> _refreshCompleter = Completer<List<Notice>>();
+  int _calls = 0;
+
+  void completeRefresh() => _refreshCompleter.complete(notices);
+
+  @override
+  Future<List<Notice>> getNotices({
+    NoticeFilter filter = const NoticeFilter.all(),
+  }) {
+    _calls++;
+    if (_calls == 1) {
+      return Future<List<Notice>>.value(notices);
+    }
+    return _refreshCompleter.future;
+  }
+
+  @override
+  Future<void> markAsRead(String noticeId) async {}
+
+  @override
+  Future<void> markAsUnread(String noticeId) async {}
+
+  @override
+  Future<int> markAllAsRead() async => 0;
 }
 
 class _DeferredNoticeRepository implements NoticeRepository {

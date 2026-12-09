@@ -38,5 +38,6 @@ class _DotGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DotGridPainter oldDelegate) => oldDelegate.dotColor != dotColor;
+  bool shouldRepaint(_DotGridPainter oldDelegate) =>
+      oldDelegate.dotColor != dotColor;
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:notice_101/core/error/failure.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -7,7 +8,6 @@ abstract interface class NoticeLocalDataSource {
 
   Future<void> saveReadFlags(Map<String, bool> flags);
 }
-
 
 class SharedPreferencesNoticeLocalDataSource implements NoticeLocalDataSource {
   SharedPreferencesNoticeLocalDataSource(this._preferences);

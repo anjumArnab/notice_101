@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,7 @@ class NoticesScreen extends ConsumerStatefulWidget {
 class _NoticesScreenState extends ConsumerState<NoticesScreen> {
   final Set<String> _expandedIds = <String>{};
   bool _markingAll = false;
+  bool _isRefreshing = false;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,10 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final size = MediaQuery.sizeOf(context);
     final horizontal = size.width > 760 ? (size.width - 720) / 2 : spacing.lg;
 
-    final showInitialSkeleton = asyncNotices.isLoading && !asyncNotices.hasValue;
+    // Show the skeleton for a cold start and while a pull-to-refresh (or a
+    // retry from the error state) is in flight.
+    final showSkeleton =
+        _isRefreshing || (asyncNotices.isLoading && !asyncNotices.hasValue);
     final showInitialError = asyncNotices.hasError && !asyncNotices.hasValue;
 
     return Scaffold(
@@ -108,7 +113,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                     ),
                   ),
                 ),
-                if (showInitialSkeleton)
+                if (showSkeleton)
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(
                       horizontal,
@@ -322,9 +327,13 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
   }
 
   Future<void> _refresh() async {
+    if (_isRefreshing) {
+      return;
+    }
     final failureMessage = context.tr('errorTitle');
     final retryLabel = context.tr('retry');
 
+    setState(() => _isRefreshing = true);
     try {
       await ref.read(noticesControllerProvider.notifier).refresh();
     } catch (_) {
@@ -338,6 +347,10 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
           onPressed: () => unawaited(_refresh()),
         ),
       );
+    } finally {
+      if (mounted) {
+        setState(() => _isRefreshing = false);
+      }
     }
   }
 

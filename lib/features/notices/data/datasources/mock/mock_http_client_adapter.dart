@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:notice_101/core/debug/mock_api_debug_switches.dart';
 import 'package:notice_101/features/notices/data/datasources/mock/mock_notice_server.dart';
