@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/app/app.dart';
@@ -14,6 +15,10 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
+    // easy_localization caches translation assets on rootBundle. Without
+    // clearing that cache, later tests reuse a future created in a previous
+    // test zone and never finish loading.
+    rootBundle.clear();
   });
 
   Widget buildApp() {
@@ -22,6 +27,8 @@ void main() {
         supportedLocales: const <Locale>[Locale('en'), Locale('bn')],
         path: 'assets/translations',
         fallbackLocale: const Locale('en'),
+        startLocale: const Locale('en'),
+        saveLocale: false,
         child: const NoticeApp(),
       ),
     );
@@ -39,7 +46,7 @@ void main() {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Language'));
+    await tester.tap(find.byIcon(Icons.translate));
     await tester.pumpAndSettle();
     await tester.tap(find.text('বাংলা').last);
     await tester.pumpAndSettle();
