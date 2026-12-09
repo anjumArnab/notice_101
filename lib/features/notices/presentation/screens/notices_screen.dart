@@ -10,7 +10,6 @@ import 'package:notice_101/features/notices/domain/entities/notice_category.dart
 import 'package:notice_101/features/notices/domain/value_objects/notice_filter.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_category_filter_controller.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_controller.dart';
-import 'package:notice_101/features/notices/presentation/widgets/notice_board_background.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_list_skeleton.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_state_view.dart';
@@ -79,89 +78,82 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
           SizedBox(width: spacing.sm),
         ],
       ),
-      body: Stack(
-        children: <Widget>[
-          const Positioned.fill(child: NoticeBoardBackground()),
-          RefreshIndicator(
-            onRefresh: _refresh,
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: <Widget>[
-                SliverPadding(
-                  padding: EdgeInsets.fromLTRB(
-                    horizontal,
-                    spacing.sm,
-                    horizontal,
-                    0,
-                  ),
-                  sliver: SliverToBoxAdapter(
-                    child: NoticesHeader(
-                      unreadCount: unreadCount,
-                      status: status,
-                      category: category,
-                      markingAll: _markingAll,
-                      onSelectAll: () => ref
-                          .read(noticeFilterControllerProvider.notifier)
-                          .selectAll(),
-                      onSelectUnread: () => ref
-                          .read(noticeFilterControllerProvider.notifier)
-                          .selectUnread(),
-                      onCategoryToggled: (value) => ref
-                          .read(noticeCategoryFilterControllerProvider.notifier)
-                          .toggle(value),
-                      onMarkAllRead: _markAllRead,
-                    ),
-                  ),
+      body: RefreshIndicator(
+        onRefresh: _refresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: <Widget>[
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                horizontal,
+                spacing.sm,
+                horizontal,
+                0,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: NoticesHeader(
+                  unreadCount: unreadCount,
+                  status: status,
+                  category: category,
+                  markingAll: _markingAll,
+                  onSelectAll: () => ref
+                      .read(noticeFilterControllerProvider.notifier)
+                      .selectAll(),
+                  onSelectUnread: () => ref
+                      .read(noticeFilterControllerProvider.notifier)
+                      .selectUnread(),
+                  onCategoryToggled: (value) => ref
+                      .read(noticeCategoryFilterControllerProvider.notifier)
+                      .toggle(value),
+                  onMarkAllRead: _markAllRead,
                 ),
-                if (showSkeleton)
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontal,
-                      spacing.lg,
-                      horizontal,
-                      0,
-                    ),
-                    sliver: const SliverToBoxAdapter(
-                      child: NoticeListSkeleton(),
-                    ),
-                  )
-                else if (showInitialError)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: NoticeErrorState(onRetry: _refresh),
-                  )
-                else if (notices.isEmpty)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: _buildEmptyState(context, status, category),
-                  )
-                else
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontal,
-                      spacing.lg,
-                      horizontal,
-                      0,
-                    ),
-                    sliver: SliverList.separated(
-                      itemCount: notices.length,
-                      itemBuilder: (context, index) {
-                        final notice = notices[index];
-                        return _buildSwipeableCard(notice);
-                      },
-                      separatorBuilder: (context, index) =>
-                          SizedBox(height: spacing.md),
-                    ),
-                  ),
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: spacing.xxl + MediaQuery.paddingOf(context).bottom,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ],
+            if (showSkeleton)
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  horizontal,
+                  spacing.lg,
+                  horizontal,
+                  0,
+                ),
+                sliver: const SliverToBoxAdapter(child: NoticeListSkeleton()),
+              )
+            else if (showInitialError)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: NoticeErrorState(onRetry: _refresh),
+              )
+            else if (notices.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: _buildEmptyState(context, status, category),
+              )
+            else
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  horizontal,
+                  spacing.lg,
+                  horizontal,
+                  0,
+                ),
+                sliver: SliverList.separated(
+                  itemCount: notices.length,
+                  itemBuilder: (context, index) {
+                    final notice = notices[index];
+                    return _buildSwipeableCard(notice);
+                  },
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: spacing.md),
+                ),
+              ),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: spacing.xxl + MediaQuery.paddingOf(context).bottom,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
