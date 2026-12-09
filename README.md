@@ -5,13 +5,34 @@ Product Engineer assessment.
 
 ## Screenshots
 
-| State | Screenshot |
-| --- | --- |
-| All notices | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png" width="260" alt="All notices"></a> |
-| Unread filter with count | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png" width="260" alt="Unread filter with count"></a> |
-| Notice opened in place | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png" width="260" alt="Notice opened in place"></a> |
-| Loading skeleton | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png" width="260" alt="Loading skeleton"></a> |
-| Unread empty state | <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png" width="260" alt="Unread empty state"></a> |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/00.png" width="260" alt="All notices"></a><br>
+      <sub><b>All notices</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/01.png" width="260" alt="Unread filter with count"></a><br>
+      <sub><b>Unread filter with count</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/03.png" width="260" alt="Notice opened in place"></a><br>
+      <sub><b>Notice opened in place</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/04.png" width="260" alt="Loading skeleton"></a><br>
+      <sub><b>Loading skeleton</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png"><img src="https://raw.githubusercontent.com/anjumArnab/notice_101/main/screenshots/05.png" width="260" alt="Unread empty state"></a><br>
+      <sub><b>Unread empty state</b></sub>
+    </td>
+  </tr>
+</table>
 
 The error state and save-failure rollback are reproducible with the debug
 switches below; add those captures to the same folder if needed.
