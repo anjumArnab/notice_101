@@ -33,24 +33,6 @@ class NoticesHeader extends StatelessWidget {
     final palette = context.palette;
     final spacing = context.spacing;
 
-    final filters = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        _FilterTab(
-          label: context.tr('filterAll'),
-          selected: status is NoticeFilterAll,
-          onTap: onSelectAll,
-        ),
-        SizedBox(width: spacing.sm),
-        _FilterTab(
-          label: context.tr('filterUnread'),
-          count: unreadCount,
-          selected: status is NoticeFilterUnread,
-          onTap: onSelectUnread,
-        ),
-      ],
-    );
-
     final markAll = TextButton(
       onPressed: unreadCount == 0 || markingAll ? null : onMarkAllRead,
       style: TextButton.styleFrom(
@@ -70,44 +52,38 @@ class NoticesHeader extends StatelessWidget {
           style: theme.textTheme.bodyMedium?.copyWith(color: palette.mutedText),
         ),
         SizedBox(height: spacing.lg),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth < 380) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  filters,
-                  Align(alignment: Alignment.centerRight, child: markAll),
-                ],
-              );
-            }
-            return Row(children: <Widget>[filters, const Spacer(), markAll]);
-          },
+        Wrap(
+          spacing: spacing.sm,
+          runSpacing: spacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            _FilterChip(
+              label: context.tr('filterAll'),
+              selected: status is NoticeFilterAll,
+              onTap: onSelectAll,
+            ),
+            _FilterChip(
+              label: context.tr('filterUnread'),
+              count: unreadCount,
+              selected: status is NoticeFilterUnread,
+              onTap: onSelectUnread,
+            ),
+            for (final option in NoticeCategory.values)
+              _FilterChip(
+                label: context.tr(option.labelKey),
+                selected: category == option,
+                onTap: () => onCategoryToggled(option),
+              ),
+          ],
         ),
-        SizedBox(height: spacing.md),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: <Widget>[
-              for (final option in NoticeCategory.values) ...<Widget>[
-                _CategoryChip(
-                  category: option,
-                  selected: category == option,
-                  onTap: () => onCategoryToggled(option),
-                ),
-                if (option != NoticeCategory.values.last)
-                  SizedBox(width: spacing.sm),
-              ],
-            ],
-          ),
-        ),
+        Align(alignment: Alignment.centerRight, child: markAll),
       ],
     );
   }
 }
 
-class _FilterTab extends StatelessWidget {
-  const _FilterTab({
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -125,104 +101,42 @@ class _FilterTab extends StatelessWidget {
     final scheme = theme.colorScheme;
     final palette = context.palette;
     final spacing = context.spacing;
-    final radius = BorderRadius.circular(spacing.radiusLg);
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOutCubic,
-            padding: EdgeInsets.symmetric(
-              horizontal: spacing.md,
-              vertical: spacing.sm,
-            ),
-            decoration: BoxDecoration(
-              color: selected ? scheme.primary : palette.cardSurface,
-              borderRadius: radius,
-              border: Border.all(
-                color: selected ? scheme.primary : palette.cardBorder,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  label,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: selected ? scheme.onPrimary : scheme.onSurface,
-                  ),
-                ),
-                if (count != null && count! > 0) ...<Widget>[
-                  SizedBox(width: spacing.xs + 2),
-                  Container(
-                    constraints: const BoxConstraints(minWidth: 20),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 1,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? scheme.onPrimary.withValues(alpha: 0.2)
-                          : palette.unreadSurface,
-                      borderRadius: BorderRadius.circular(spacing.radiusLg),
-                    ),
-                    child: Text(
-                      '$count',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: selected
-                            ? scheme.onPrimary
-                            : palette.unreadAccent,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.category,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final NoticeCategory category;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final palette = context.palette;
 
     return ChoiceChip(
       selected: selected,
       onSelected: (_) => onTap(),
-      avatar: Icon(
-        category.icon,
-        size: 16,
-        color: selected ? scheme.onPrimary : category.accent(scheme, palette),
-      ),
-      label: Text(context.tr(category.labelKey)),
-      labelStyle: theme.textTheme.labelMedium?.copyWith(
+      showCheckmark: false,
+      side: BorderSide(color: selected ? scheme.primary : scheme.outline),
+      labelStyle: theme.textTheme.labelLarge?.copyWith(
         color: selected ? scheme.onPrimary : scheme.onSurface,
       ),
-      showCheckmark: false,
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(label),
+          if (count != null && count! > 0) ...<Widget>[
+            SizedBox(width: spacing.xs + 2),
+            Container(
+              constraints: const BoxConstraints(minWidth: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(
+                color: selected
+                    ? scheme.onPrimary.withValues(alpha: 0.2)
+                    : palette.unreadSurface,
+                borderRadius: BorderRadius.circular(spacing.radiusLg),
+              ),
+              child: Text(
+                '$count',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: selected ? scheme.onPrimary : palette.unreadAccent,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
