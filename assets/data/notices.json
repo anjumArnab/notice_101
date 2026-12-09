@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টা থেকে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপে নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "attachment_url": "https://example.com/recordings/english-101"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Model Test 2 result published",
+      "title_bn": "মডেল টেস্ট ২ এর ফলাফল প্রকাশিত হয়েছে",
+      "body_en": "Your Model Test 2 result and answer key are ready.",
+      "body_bn": "আপনার মডেল টেস্ট ২ এর ফলাফল ও উত্তরপত্র প্রস্তুত।",
+      "published_at": "20:15:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/results/model-test-2"
+    },
+    {
+      "id": "n_007",
+      "category": "events",
+      "title_en": "Live doubt-solving session",
+      "title_bn": "লাইভ প্রশ্নোত্তর সেশন",
+      "body_en": "Join the Physics doubt-solving session tomorrow at 8 PM.",
+      "body_bn": "আগামীকাল রাত ৮টায় পদার্থবিজ্ঞানের প্রশ্নোত্তর সেশনে যোগ দিন।",
+      "published_at": "21:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee payment reminder",
+      "title_bn": "বেতন পরিশোধের অনুস্মারক",
+      "body_en": "Please clear the monthly fee by Sunday to keep your classes active.",
+      "body_bn": "ক্লাস চালু রাখতে রোববারের মধ্যে মাসিক বেতন পরিশোধ করুন।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Weekly quiz unlocked",
+      "title_bn": "সাপ্তাহিক কুইজ চালু হয়েছে",
+      "body_en": "This week's quiz on Algebra is now available.",
+      "body_bn": "বীজগণিতের এই সপ্তাহের কুইজ এখন পাওয়া যাচ্ছে।",
+      "published_at": "14:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "events",
+      "title_en": "Parent-teacher meeting",
+      "title_bn": "অভিভাবক-শিক্ষক সভা",
+      "body_en": "The monthly parent-teacher meeting is on Friday at 5 PM.",
+      "body_bn": "মাসিক অভিভাবক-শিক্ষক সভা শুক্রবার বিকাল ৫টায়।",
+      "published_at": "13:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "classes",
+      "title_en": "New Physics batch starts Sunday",
+      "title_bn": "নতুন পদার্থবিজ্ঞান ব্যাচ রোববার শুরু",
+      "body_en": "Enrolment is open for the new Physics batch starting this Sunday.",
+      "body_bn": "এই রোববার শুরু হওয়া নতুন পদার্থবিজ্ঞান ব্যাচে ভর্তি চলছে।",
+      "published_at": "10:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Victory Day holiday",
+      "title_bn": "বিজয় দিবসের ছুটি",
+      "body_en": "Classes will be closed on 16 December for Victory Day.",
+      "body_bn": "১৬ ডিসেম্বর বিজয় দিবস উপলক্ষে ক্লাস বন্ধ থাকবে।",
+      "published_at": "18:45:00",
+      "is_read": false
+    }
+  ]
+}
