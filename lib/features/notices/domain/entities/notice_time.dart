@@ -20,7 +20,12 @@ class NoticeTime implements Comparable<NoticeTime> {
     if (hour == null || minute == null || second == null) {
       throw FormatException('Time parts must be numeric', raw);
     }
-    if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
+    if (hour < 0 ||
+        hour > 23 ||
+        minute < 0 ||
+        minute > 59 ||
+        second < 0 ||
+        second > 59) {
       throw FormatException('Time part out of range', raw);
     }
 
@@ -47,7 +52,10 @@ class NoticeTime implements Comparable<NoticeTime> {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other is NoticeTime && other.hour == hour && other.minute == minute && other.second == second;
+        other is NoticeTime &&
+            other.hour == hour &&
+            other.minute == minute &&
+            other.second == second;
   }
 
   @override

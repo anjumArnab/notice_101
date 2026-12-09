@@ -3,7 +3,6 @@ import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 part 'notice_filter.freezed.dart';
 
-
 @freezed
 sealed class NoticeFilter with _$NoticeFilter {
   const NoticeFilter._();

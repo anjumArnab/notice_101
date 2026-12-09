@@ -29,9 +29,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
     final notices = models
         .map((model) {
           final notice = model.toEntity();
-          final locallyRead = _readFlags[notice.id] ?? false;
-          return locallyRead ? notice.copyWith(isRead: true) : notice;
-        }).where(filter.matches).toList();
+          final locallyRead = _readFlags[notice.id];
+          return locallyRead == null
+              ? notice : notice.copyWith(isRead: locallyRead);
+        }) .where(filter.matches).toList();
 
     notices.sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 
@@ -43,6 +44,15 @@ class NoticeRepositoryImpl implements NoticeRepository {
     await remote.markRead(noticeId);
     await _persistReadFlags(
       Map<String, bool>.of(_readFlags)..[noticeId] = true,
+    );
+    _knownIds.add(noticeId);
+  }
+
+  @override
+  Future<void> markAsUnread(String noticeId) async {
+    await remote.markUnread(noticeId);
+    await _persistReadFlags(
+      Map<String, bool>.of(_readFlags)..[noticeId] = false,
     );
     _knownIds.add(noticeId);
   }

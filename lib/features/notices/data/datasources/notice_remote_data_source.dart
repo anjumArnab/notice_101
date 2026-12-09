@@ -50,6 +50,19 @@ class NoticeRemoteDataSource {
     });
   }
 
+  Future<void> markUnread(String noticeId) {
+    return _guard(() async {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/notices/${Uri.encodeComponent(noticeId)}/unread',
+      );
+
+      final data = response.data;
+      if (data == null || data['is_read'] != false) {
+        throw const FormatException('Unread response did not confirm the save');
+      }
+    });
+  }
+
   Future<int> markAllRead() {
     return _guard(() async {
       final response = await _dio.post<Map<String, dynamic>>(
