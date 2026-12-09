@@ -17,6 +17,13 @@ extension NoticeCategoryStyle on NoticeCategory {
     NoticeCategory.events => Icons.event_outlined,
   };
 
+  String get emoji => switch (this) {
+    NoticeCategory.classes => '🎥',
+    NoticeCategory.general => '📄',
+    NoticeCategory.exams => '📣',
+    NoticeCategory.events => '🎉',
+  };
+
   Color accent(ColorScheme scheme, AppPalette palette) => switch (this) {
     NoticeCategory.classes => scheme.primary,
     NoticeCategory.general => palette.mutedText,
