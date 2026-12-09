@@ -243,8 +243,7 @@ main known deviation — see below.
 This project was built with an AI coding agent (OpenCode; model DeepSeek V4.1
 Flash Free) in a human-in-the-loop workflow: the agent wrote code and tests, the
 candidate reviewed behaviour, supplied the screenshots/recording, and directed
-the UI corrections. Entries 1–5 summarise the phased planning flow and are
-paraphrased from the session record; entries 6–12 are verbatim, including typos.
+the UI corrections.
 
 1. Read `Assessment Brief.pdf`. Propose and execute a phased clean-architecture
    plan for Notice 101: `features/notices/{data,domain,presentation}`, Flutter
@@ -262,21 +261,21 @@ paraphrased from the session record; entries 6–12 are verbatim, including typo
 5. Phase 4: build the notices screen with filters, unread badge,
    pull-to-refresh, skeleton, empty/error states, optimistic read actions with
    rollback and Retry, swipe with Undo, and widget/controller tests.
-6. "Add skeleton loading while pull to refresh"
-7. "We need to work on the UI part that differs from `Assessment Brief.pdf`.
+6. Add skeleton loading while pull to refresh
+7. We need to work on the UI part that differs from `Assessment Brief.pdf`.
    Lets start with Notice card. First analyze images for [Image 1] and
-   [Image 2] And make chnages to the card"
-8. "Add a expandable arrow icon after the notice title. The icon is just for
+   [Image 2] And make chnages to the card
+8. Add a expandable arrow icon after the notice title. The icon is just for
    showing that the card is expandable"
-9. "You do not need to run the app. I will do it and let you know"
-10. "Remove the trailing icon below for Mark all read and Mark read and Mark
-    unread"
-11. "One last change make All, Unread, Classes, Generals in a single line. And
+9. You do not need to run the app. I will do it and let you know
+10. Remove the trailing icon below for Mark all read and Mark read and Mark
+    unread
+11. One last change make All, Unread, Classes, Generals in a single line. And
     remove the icons for Classes, generals. And use Warp widget for it. See
-    image [Image 1] for reference"
-12. "Start with the Deliverables. For video use link
+    image [Image 1] for reference
+12. Start with the Deliverables. For video use link
     https://drive.google.com/drive/folders/11of0SR7VoftOdsKXEXekk_7dROyavGZe?usp=drive_link
-    And for image use C:\Users\anjum\Desktop\apps\notice_101\screenshots"
+    And for image use C:\Users\anjum\Desktop\apps\notice_101\screenshots
 
 ## Mock API contract
 
