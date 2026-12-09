@@ -138,6 +138,35 @@ void main() {
     );
   });
 
+  test('marks a notice unread again and persists the override', () async {
+    final repository = buildRepository();
+    await repository.getNotices();
+
+    await repository.markAsRead('n_001');
+    await repository.markAsUnread('n_001');
+
+    final refreshed = await repository.getNotices();
+    expect(
+      refreshed.firstWhere((notice) => notice.id == 'n_001').isUnread,
+      isTrue,
+    );
+
+    final persisted = SharedPreferencesNoticeLocalDataSource(preferences);
+    expect(persisted.readFlags()['n_001'], isFalse);
+
+    // The seed JSON still says n_001 is unread, but a locally read notice must
+    // stay read too; the override works in both directions.
+    await repository.markAsRead('n_001');
+    final restarted = buildRepository(
+      mockServer: MockNoticeServer(notices: seed),
+    );
+    final afterRestart = await restarted.getNotices();
+    expect(
+      afterRestart.firstWhere((notice) => notice.id == 'n_001').isRead,
+      isTrue,
+    );
+  });
+
   test('marks all known notices read and persists the change', () async {
     final repository = buildRepository();
     await repository.getNotices();
