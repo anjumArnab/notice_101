@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:notice_101/features/notices/data/models/notice_model.dart';
 
 class MockNoticeServer {
@@ -22,8 +23,7 @@ class MockNoticeServer {
             throw const FormatException('Each notice must be a JSON object');
           }
           return NoticeModel.fromJson(item);
-        })
-        .toList(growable: false);
+        }).toList(growable: false);
 
     return MockNoticeServer(notices: notices);
   }
@@ -50,18 +50,14 @@ class MockNoticeServer {
     };
   }
 
-  /// Marks one notice read and returns the contract shape.
-  ///
-  /// Throws [StateError] when the id is unknown; the adapter turns that into a
-  /// 404 response.
-  Map<String, dynamic> markRead(String id) {
+  Map<String, dynamic> setRead(String id, {required bool isRead}) {
     final index = _notices.indexWhere((notice) => notice.id == id);
     if (index == -1) {
       throw StateError('Unknown notice id: $id');
     }
 
-    _notices[index] = _notices[index].copyWith(isRead: true);
-    return <String, dynamic>{'id': id, 'is_read': true};
+    _notices[index] = _notices[index].copyWith(isRead: isRead);
+    return <String, dynamic>{'id': id, 'is_read': isRead};
   }
 
   Map<String, dynamic> markAllRead() {

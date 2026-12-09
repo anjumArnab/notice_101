@@ -15,7 +15,9 @@ class MockHttpClientAdapter implements HttpClientAdapter {
   final MockApiDebugSwitches debugSwitches;
   final Duration delay;
 
-  static final RegExp _readNoticePattern = RegExp(r'^/notices/([^/]+)/read$');
+  static final RegExp _readStatePattern = RegExp(
+    r'^/notices/([^/]+)/(read|unread)$',
+  );
 
   @override
   Future<ResponseBody> fetch(
@@ -56,17 +58,18 @@ class MockHttpClientAdapter implements HttpClientAdapter {
       return _json(200, server.markAllRead());
     }
 
-    final readMatch = _readNoticePattern.firstMatch(path);
-    if (method == 'POST' && readMatch != null) {
+    final readStateMatch = _readStatePattern.firstMatch(path);
+    if (method == 'POST' && readStateMatch != null) {
       if (debugSwitches.consumeSaveFailure()) {
         return _json(500, <String, dynamic>{
           'message': 'Simulated save failure',
         });
       }
 
-      final id = Uri.decodeComponent(readMatch.group(1)!);
+      final id = Uri.decodeComponent(readStateMatch.group(1)!);
+      final isRead = readStateMatch.group(2) == 'read';
       try {
-        return _json(200, server.markRead(id));
+        return _json(200, server.setRead(id, isRead: isRead));
       } on StateError {
         return _json(404, <String, dynamic>{'message': 'Notice not found'});
       }

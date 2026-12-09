@@ -1,9 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MockApiDebugSwitches {
-  bool _failNextLoad = false;
-  bool _failNextSave = false;
-  bool _serveEmptyNextLoad = false;
+  MockApiDebugSwitches({
+    bool failFirstLoad = false,
+    bool failFirstSave = false,
+    bool emptyFirstLoad = false,
+  }) : _failNextLoad = failFirstLoad,
+       _failNextSave = failFirstSave,
+       _serveEmptyNextLoad = emptyFirstLoad;
+
+  bool _failNextLoad;
+  bool _failNextSave;
+  bool _serveEmptyNextLoad;
 
   bool get loadFailurePending => _failNextLoad;
   bool get saveFailurePending => _failNextSave;

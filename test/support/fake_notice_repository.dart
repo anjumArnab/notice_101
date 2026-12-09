@@ -36,7 +36,8 @@ class FakeNoticeRepository implements NoticeRepository {
 
   final List<Notice> _notices;
   final List<NoticeFilter> requestedFilters = <NoticeFilter>[];
-  final List<String> markedIds = <String>[];
+  final List<String> markedReadIds = <String>[];
+  final List<String> markedUnreadIds = <String>[];
 
   Failure? failWith;
   int markAllCalls = 0;
@@ -67,8 +68,24 @@ class FakeNoticeRepository implements NoticeRepository {
       throw NotFoundFailure(debugMessage: noticeId);
     }
 
-    markedIds.add(noticeId);
+    markedReadIds.add(noticeId);
     _notices[index] = _notices[index].copyWith(isRead: true);
+  }
+
+  @override
+  Future<void> markAsUnread(String noticeId) async {
+    final failure = failWith;
+    if (failure != null) {
+      throw failure;
+    }
+
+    final index = _notices.indexWhere((notice) => notice.id == noticeId);
+    if (index == -1) {
+      throw NotFoundFailure(debugMessage: noticeId);
+    }
+
+    markedUnreadIds.add(noticeId);
+    _notices[index] = _notices[index].copyWith(isRead: false);
   }
 
   @override
